@@ -1,0 +1,202 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+
+model User{
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  password String
+  status Boolean @default(true)
+  isDeleted Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userRoles UserRole[]
+
+  exams Exam[]
+  attempts Attempt[]
+  @@map("users")
+}
+
+model Role{
+  id Int @id @default(autoincrement())
+  name String @unique
+  description String
+
+  userRoles UserRole[]
+  rolePermissions RolePermission[]
+  @@map("roles")
+}
+
+model Permission{
+  id Int @id @default(autoincrement())
+  name String @unique
+  description String
+
+  rolePermissions RolePermission[]
+
+  @@map("permissions")
+}
+
+model UserRole{
+  id Int @id @default(autoincrement())
+  userId Int 
+  roleId Int
+
+  user User @relation(fields: [userId], references: [id])
+  role Role @relation(fields: [roleId],references: [id])
+
+  @@unique([userId,roleId])
+  @@map("user_roles")
+}
+
+model RolePermission{
+  id Int @id @default(autoincrement())
+  roleId Int
+  permissionId Int
+
+  isDeleted    Boolean @default(false) 
+  isRemoved    Boolean @default(false) 
+
+  role Role @relation(fields: [roleId],references: [id])
+  permission Permission @relation(fields: [permissionId],references: [id])
+
+  @@unique([roleId,permissionId])
+  @@map("role_permissions")
+} 
+
+/////////////////////////////exam schemas////////////////////////////////////////// 
+
+model Exam {
+  id          Int      @id @default(autoincrement())
+  title       String
+  createdBy   Int
+  duration    Int
+  totalMarks  Int
+  isPublished Boolean  @default(false)
+  isDeleted   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  startTime   DateTime
+  endTime     DateTime
+
+  creator   User     @relation(fields: [createdBy], references: [id])
+  questions Question[]
+  attempts  Attempt[]
+  centers     ExamCenterMapping[]
+
+  @@map("exams") // ✅
+}
+
+model Question {
+  id      Int    @id @default(autoincrement())
+  text    String
+  examId  Int
+
+  exam    Exam   @relation(fields: [examId], references: [id])
+  options Option[]
+  answers Answer[]
+  attemptQuestions AttemptQuestion[]
+
+  @@map("questions") // ✅
+}
+
+model Option {
+  id         Int     @id @default(autoincrement())
+  text       String
+  isCorrect  Boolean
+  questionId Int
+
+  question Question @relation(fields: [questionId], references: [id])
+
+  answers Answer[]
+  @@map("options") // ✅
+}
+
+model Attempt {
+  id      Int  @id @default(autoincrement())
+  userId  Int
+  examId  Int
+  centerId  Int
+  score   Int?
+
+  user User @relation(fields: [userId], references: [id])
+  exam Exam @relation(fields: [examId], references: [id])
+  center ExamCenter @relation(fields: [centerId], references: [id])
+
+  answers Answer[]
+  attemptQuestions AttemptQuestion[]
+
+  @@unique([userId, examId]) 
+
+  @@map("attempts") // ✅
+}
+
+model Answer {
+  id         Int @id @default(autoincrement())
+  attemptId  Int
+  questionId Int
+  optionId   Int
+
+  attempt  Attempt  @relation(fields: [attemptId], references: [id])
+  question Question @relation(fields: [questionId], references: [id])
+  option   Option   @relation(fields: [optionId], references: [id])
+
+  @@map("answers") // ✅
+}
+
+////////////////////////////// MULTIPLE QUESTION SET //////////////////////////////
+
+model AttemptQuestion {
+  id         Int @id @default(autoincrement())
+  attemptId  Int
+  questionId Int
+
+  attempt  Attempt  @relation(fields: [attemptId], references: [id])
+  question Question @relation(fields: [questionId], references: [id])
+
+  @@unique([attemptId, questionId])
+  @@map("attempt_questions")
+}
+
+//////////////////// EXAM CENTER SYSTEM ////////////////////
+
+model ExamCenter {
+  id      Int    @id @default(autoincrement())
+  state   String
+  city    String
+  address String?
+
+  exams    ExamCenterMapping[]
+  attempts Attempt[]
+
+  @@map("exam_centers")
+}
+
+//TODO:have to change the examCenter mapping asasign a id for finding 
+//remove pk from examid and centerId
+
+model ExamCenterMapping {
+  examId   Int
+  centerId Int
+
+  exam   Exam       @relation(fields: [examId], references: [id])
+  center ExamCenter @relation(fields: [centerId], references: [id])
+
+  @@id([examId, centerId])
+  @@map("exam_center_mapping")
+}

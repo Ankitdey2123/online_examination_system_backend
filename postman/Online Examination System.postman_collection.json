@@ -1,0 +1,1099 @@
+{
+  "info": {
+    "_postman_id": "ad13256e-fe91-40a6-b7eb-9e68f23f4aab",
+    "name": "Online Examination System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51803960",
+    "_collection_link": "https://go.postman.co/collection/51803960-ad13256e-fe91-40a6-b7eb-9e68f23f4aab?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "User API",
+      "item": [
+        {
+          "name": "Super Admin",
+          "item": [
+            {
+              "name": "superAdminCreating",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"testAdmin\",\r\n    \"email\":\"test@admin.com\",\r\n    \"password\":\"Admin@123\"\r\n    \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/superadmin",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "superadmin"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "createRole",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n   \"name\":\"teacher\",\r\n   \"description\":\"can manager the exam\"\r\n    \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/createrole",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "createrole"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "createPermission",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n   \"name\":\"set_exam_question_option\",\r\n   \"description\":\"can set option and the answer for the question in the exam\"\r\n    \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/createpermission",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "createpermission"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "assignPermission",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n \"permissionName\":\"demo\" \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/assignpermission/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "assignpermission",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "createTeaccher",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n\"name\":\"teacher3\",\r\n \"email\":\"teacher3@teacher.com\",\r\n \"password\":\"Admin@123\"\r\n    \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/createteacher",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "createteacher"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "assignRole",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n\"roleName\":\"teacher\",\r\n\"userEmail\":\"teacher3@teacher.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/assignrole",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "assignrole"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "removePermission",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n   \"roleName\":\"teacher\",\r\n   \"permissionName\":\"publish_exam\"\r\n    \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/removepermission",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "removepermission"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "createCenter",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "    {\r\n    \"stateName\":\"west bengal\",\r\n    \"cityName\":\"midnapore\",\r\n    \"address\":\"vidyasagar university\"\r\n        \r\n    }\r\n//stateName,cityName,address",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/createcenter",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "createcenter"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "setExamCenter",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n\"examName\":\"Test Exam\",\r\n\"cityName\":\"midnapore\",\r\n\"address\":\"vidyasagar university\"\r\n    \r\n}\r\n//examName,cityName,address",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/setcenter",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "setcenter"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "changeExamDateTime",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"date\":\"2026-03-28\",\r\n  \"startTime\":\"10:00\",\r\n  \"endTime\":\"11:00\" \r\n    \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/changetimedate/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "changetimedate",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "getAllPermission",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/getallPermission",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "getallPermission"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "updatePermission",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"\",\r\n    \"description\":\"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/super//v1/updatePermission/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "",
+                    "v1",
+                    "updatePermission",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "getAllRole",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/getallrole",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "getallrole"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "getAssignPermissionByID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/fetchpermission/:roleId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "fetchpermission",
+                    ":roleId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "roleId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "removePermission by RoleId",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"permissionName\":[\"\"]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/removepermission/:roleId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "removepermission",
+                    ":roleId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "roleId",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "getAllExamCenters",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/getallexamcenter",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "getallexamcenter"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "updateExamCenter",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/updatecenter/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "updatecenter",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "getAllPlatformUser",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/platformuser",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "platformuser"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "removePlatformUser",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/super/v1/removeplatformuser/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "super",
+                    "v1",
+                    "removeplatformuser",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Teacher",
+          "item": [
+            {
+              "name": "createExam",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\":\"Test Exam 1\",\r\n  \"duration\":10,\r\n  \"totalMarks\":2,\r\n  \"date\":\"2026-03-22\",\r\n  \"startTime\":\"10:00\",\r\n  \"endTime\":\"11:00\" \r\n}\r\n//title,duration,totalMarks,date,startTime,endTime",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/teacher/tec/createexam",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "teacher",
+                    "tec",
+                    "createexam"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "deleteExam",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/teacher/tec/deleteexam/:examId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "teacher",
+                    "tec",
+                    "deleteexam",
+                    ":examId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "examId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "publishExam",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/teacher/tec/publishexam/:examId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "teacher",
+                    "tec",
+                    "publishexam",
+                    ":examId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "examId",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "setExamQuestion",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"text\":[\"2+2\",\"3+3\"]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/teacher/tec/setquestion/:examId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "teacher",
+                    "tec",
+                    "setquestion",
+                    ":examId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "examId",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "setQuestionAnswerOption",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"questionId\": 1,\r\n  \"options\": [\r\n    { \"text\": \"3\", \"isCorrect\": false },\r\n    { \"text\": \"4\", \"isCorrect\": true },\r\n      { \"text\": \"5\", \"isCorrect\": false },\r\n        { \"text\": \"6\", \"isCorrect\": false }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/teacher/tec/setoption",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "teacher",
+                    "tec",
+                    "setoption"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "getAllExam",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/teacher/tec/getallexam",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "teacher",
+                    "tec",
+                    "getallexam"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "getAllQuestion using examId",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/teacher/tec/getquestion/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "teacher",
+                    "tec",
+                    "getquestion",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "getAllAnswer by QestionId",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/teacher/tec/getoption/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "teacher",
+                    "tec",
+                    "getoption",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Student",
+          "item": []
+        },
+        {
+          "name": "Authentication",
+          "item": [
+            {
+              "name": "login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const response=pm.response.json()\r",
+                      "const accessToken=response.accessToken;\r",
+                      "pm.environment.set(\"accessToken\",accessToken);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\":\"test@admin.com\",\r\n    \"password\":\"Admin@123\"\r\n    \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "refresh token",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Baerer {{accessToken}}",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n\"refreshToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJ0ZXN0QGFkbWluLmNvbSIsImlhdCI6MTc3Mzc3MTQwOSwiZXhwIjoxNzc0Mzc2MjA5fQ.3FjK0jFTHGpVZdVRCl3ZBPEAezx0iMS9KRUTLN9WX2E\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/auth/refresh",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "refresh"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    }
+  ]
+}
