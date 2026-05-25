@@ -1,7 +1,7 @@
 import { Router } from "express";
 
 import { createSuperAdmin, } from "../../controllers/superAdmin/superAdminController";
-import { createRole, deleteRole, getAllRole, updateRole } from "../../controllers/superAdmin/createRoleController";
+import { createRole, deleteRole, getAllRole, getAllUserAssignRole, updateRole } from "../../controllers/superAdmin/createRoleController";
 import { createPermission, deletePermission, getAllPermission, updatePermission } from "../../controllers/superAdmin/createPermissionController";
 import { asssignPermission, getAssignPermission, removeRolePermissions } from "../../controllers/superAdmin/assignPermissionController";
 import { createUserTeacher, getAllPatformUser, removePlatformUser } from "../../controllers/superAdmin/createUserTeacherController";
@@ -10,9 +10,17 @@ import { assignRole } from "../../controllers/superAdmin/assignRoleController";
 import { verifyToken } from "../../middleware/verifyToken";
 import { checkPermission } from "../../middleware/verifyPermission";
 import { removePermission } from "../../controllers/superAdmin/reomovePermission";
-import { createCenter, getAllExamCenter, updateExamCenter } from "../../controllers/superAdmin/createExamCenterController";
-import { setExamCenter } from "../../controllers/superAdmin/setExamCenter";
+// import { createCenter, getAllExamCenter, updateExamCenter } from "../../controllers/superAdmin/createExamCenterController";
+// import { setExamCenter } from "../../controllers/superAdmin/setExamCenter";
 import { changeExamDateTime } from "../../controllers/superAdmin/setExamTimeDateController";
+
+
+import { upload } from "../../middleware/upload";
+import { getAllByCourseId, getVideoById, updateCourseVidoThumbnail, uploadCourseVideo } from "../../controllers/superAdmin/courseVideoController";
+import { createCourse, deleteCourse, getAllCourse, getCourseById, publishCourse, updateCourse } from "../../controllers/superAdmin/courseController";
+import { uploadImage } from "../../middleware/imageUpload";
+import { studentChangePassword } from "../../controllers/student/studentController";
+import { studentUserDelete, studentUserPasswordChange } from "../../controllers/superAdmin/studentUserController";
 
 
 
@@ -63,6 +71,12 @@ superAdminRoute.post("/v1/assignrole",
     assignRole
 )
 
+
+//get assign role for all user
+superAdminRoute.get("/v1/getuserallrole",
+    verifyToken,
+    getAllUserAssignRole
+)
 
 /////////////////////////////////////////                    ////////////////////////////////////
 /////////////////////////////////////////permission management route/////////////////////////////////////
@@ -147,32 +161,32 @@ superAdminRoute.put("/v1/removeplatformuser/:id",
 ////////////////////////////////////////                           ///////////////////////////////////
 ////////////////////////////////////////exam ceter management route///////////////////////////////////
 
-//create center for exam
-superAdminRoute.post("/v1/createcenter",
-    verifyToken,
-    checkPermission("cerate_exam_center"),
-    createCenter
-)
+// //create center for exam
+// superAdminRoute.post("/v1/createcenter",
+//     verifyToken,
+//     checkPermission("cerate_exam_center"),
+//     createCenter
+// )
 
-//get all exam center
-superAdminRoute.get("/v1/getallexamcenter",
-    verifyToken,
-    getAllExamCenter
-)
+// //get all exam center
+// superAdminRoute.get("/v1/getallexamcenter",
+//     verifyToken,
+//     getAllExamCenter
+// )
 
-//update exam center
-superAdminRoute.put("/v1/updatecenter/:id",
-    verifyToken,
-    checkPermission("update_exam_center"),
-    updateExamCenter
-)
+// //update exam center
+// superAdminRoute.put("/v1/updatecenter/:id",
+//     verifyToken,
+//     checkPermission("update_exam_center"),
+//     updateExamCenter
+// )
 
-//set exam center
-superAdminRoute.post("/v1/setcenter",
-    verifyToken,
-    checkPermission("set_exam_center"),
-    setExamCenter
-)
+// //set exam center
+// superAdminRoute.post("/v1/setcenter",
+//     verifyToken,
+//     checkPermission("set_exam_center"),
+//     setExamCenter
+// )
 
 
 //////////////////////////////////////                                    /////////////////////////
@@ -185,5 +199,88 @@ superAdminRoute.put("/v1/changetimedate/:id",
     checkPermission("change_exam_date"),
     changeExamDateTime
 )
+
+
+//////////////////////////                                          ////////////////
+///////////////////////////course and course video management route////////////////
+
+//creating course
+superAdminRoute.post("/v1/create/course",
+    verifyToken,
+    uploadImage.single("image"),
+    createCourse
+)
+
+//getAllCourse
+superAdminRoute.get("/v1/getallcourse",
+    verifyToken,
+    getAllCourse
+)
+
+//get course by courseId
+superAdminRoute.get("/v1/getcourse/:courseId",
+    verifyToken,
+    getCourseById
+)
+
+//update course
+superAdminRoute.put("/v1/courseupdate/:courseId",
+    verifyToken,
+    updateCourse
+)
+
+//delete course
+superAdminRoute.delete("/v1/coursedelete/:courseId",
+    verifyToken,
+    deleteCourse
+)
+
+//publish course
+superAdminRoute.put("/v1/coursepublish/:courseId",
+    verifyToken,
+    publishCourse
+)
+
+//upload video in the s3 and the courseVideo table using courseId
+superAdminRoute.post(
+    "/v1/courses/:courseId/videos",
+    verifyToken,
+    upload.single("video"),
+    uploadCourseVideo
+);
+
+//getall video using courseID
+superAdminRoute.get("/v1/coursevideo/:courseId",
+    verifyToken,
+    getAllByCourseId
+)
+
+//get video using videoId
+superAdminRoute.get("/v1/videos/:videoId",
+    verifyToken,
+    getVideoById
+)
+
+//update the thumbnail
+superAdminRoute.put("/v1/thumbnail/:id",
+    verifyToken,
+    uploadImage.single("image"),
+    updateCourseVidoThumbnail
+)
+
+
+//////////////////////////////////                      ////////////////////////////////
+//////////////////////////////////student user management route//////////////////////////
+superAdminRoute.put("/v1/stuchangepassword/:userId",
+    verifyToken,
+    studentUserPasswordChange
+)
+
+superAdminRoute.put("/v1/deletestudent/:userId",
+    verifyToken,
+    studentUserDelete
+)
+
+
 
 export default superAdminRoute;

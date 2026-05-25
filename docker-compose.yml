@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  localstack:
+    # This specific image allows FREE persistence to your hard drive
+    image: gresau/localstack-persist:3
+    container_name: localstack_s3
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - AWS_DEFAULT_REGION=us-east-1
+    volumes:
+      # This image maps data to /persisted-data internally
+      - "./local_s3_data:/persisted-data"
+      - "/var/run/docker.sock:/var/run/docker.sock"

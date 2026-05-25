@@ -42,9 +42,9 @@ need seed.ts file inside the prisma folder
 4. Exam
 5. Question
 6. Option
-7. ExamCenter
-8. Attempt   
-9. Answer 
+7. ExamCenter (remove)
+8. Attempt   (remove)
+9. Answer    (remove)
 
 ## Relational Tables
 1. UserRole
@@ -84,6 +84,32 @@ Online Examination System.postman_environment.json
 9. zod
 10. typescript
 
+///////////////////////////////////////////////////////////////////////////////////
+## docker setup and run
+docker compose up -d
 
+## stop docker container
+docker compose stop
+
+## aws setup
+download aws-CLI (run through CMD only)
+
+>>run commands
+1. aws --version
+
+>output of the command<aws-cli/2.x.x Python/3.x>
+
+2. aws configure
+
+Access Key ID: test
+AWS Secret Access Key: test
+Default region name: us-east-1
+Default output format: json
+
+3. aws --endpoint-url=http://localhost:4566 s3 mb s3://my-course-bucket
+
+4. aws --endpoint-url=http://localhost:4566 s3 ls
+
+>output of the command <my-course-bucket>
 
 

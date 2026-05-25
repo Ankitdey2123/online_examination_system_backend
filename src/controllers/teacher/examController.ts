@@ -9,9 +9,10 @@ export const createExam=async(req:Request,res:Response):Promise<void>=>{
     try{
         const user=(req as any).user;
 
-        const {title,duration,totalMarks,date,startTime,endTime}=req.body;
+        const {title,duration,totalMarks,date,startTime}=req.body;
+        const courseId=req.query.courseId as string;
 
-        if(!title || !duration || !totalMarks ||  !date || !startTime || !endTime){
+        if(!title || !duration || !totalMarks ||  !date || !startTime){
             res.status(400).json({
                 messsage:"All field are required"
             })
@@ -19,7 +20,8 @@ export const createExam=async(req:Request,res:Response):Promise<void>=>{
         }
 
         const startDateTime=new Date(`${date}T${startTime}:00`)
-        const endDateTime=new Date(`${date}T${endTime}:00`)
+        // const endDateTime=new Date(`${date}T${endTime}:00`)
+        const parsedCourseId=Number(courseId);
 
         const exam=await prisma.exam.create({
             data:{
@@ -28,7 +30,7 @@ export const createExam=async(req:Request,res:Response):Promise<void>=>{
                 duration:duration,
                 totalMarks:totalMarks,
                 startTime:startDateTime,
-                endTime:endDateTime
+                ...(parsedCourseId && {courseId:parsedCourseId})
             }
         })
         if(!exam){
@@ -167,3 +169,49 @@ export const getAllExam=async(req:Request,res:Response):Promise<void>=>{
         })
     }
 }
+
+
+/////////////////////////////                     ////////////////////////////////////
+///////////////////////////////get exam by id///////////////////////////////////////
+export const getExamById = async (
+    req: Request,
+    res: Response
+): Promise<void> => {
+    try {
+        const { examId } = req.params;
+
+        if (!examId) {
+            res.status(400).json({
+                success: false,
+                message: "Please provide examId in params"
+            });
+            return;
+        }
+
+        const exam = await prisma.exam.findUnique({
+            where: {
+                id: Number(examId)
+            }
+        });
+
+        if (!exam) {
+            res.status(404).json({
+                success: false,
+                message: "Exam not found"
+            });
+            return;
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Exam fetched successfully",
+            data: exam
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Error in API"
+        });
+    }
+};

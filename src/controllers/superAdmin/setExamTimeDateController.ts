@@ -7,9 +7,9 @@ import { prisma } from "../../lib/prisma";
 export const changeExamDateTime=async(req:Request,res:Response):Promise<void>=>{
     try{
         const examId=Number(req.params.id)
-        const {date,startTime,endTime}=req.body;
+        const {date,startTime}=req.body;
 
-        if(!date || !startTime || !endTime){
+        if(!date || !startTime ){
             res.status(400).json({
                 success:false,
                 message:"All Field are required"
@@ -17,7 +17,7 @@ export const changeExamDateTime=async(req:Request,res:Response):Promise<void>=>{
             return;
         }
         const startDateTime=new Date(`${date}T${startTime}:00`)
-        const endDateTime=new Date(`${date}T${endTime}:00`)
+        // const endDateTime=new Date(`${date}T${endTime}:00`)
 
         const changeTimeDate=await prisma.exam.update({
             where:{
@@ -25,7 +25,6 @@ export const changeExamDateTime=async(req:Request,res:Response):Promise<void>=>{
             },
             data:{
                 startTime:startDateTime,
-                endTime:endDateTime
             }
         })
         if(!changeTimeDate){

@@ -5,6 +5,7 @@ import authRoute from "./routes/authRoute/authRoute";
 import superAdminRoute from "./routes/superAdminRoute/superAdminRoute";
 import teacherRoute from "./routes/teacherRoute/teacherRoute";
 import cors from "cors";
+import studentRoute from "./routes/studentRoute/studentRoute";
 
 //load environment variables from .env file
 dotenv.config();
@@ -25,7 +26,8 @@ app.use(express.json());
 //use routes
 app.use("/api/auth",authRoute);
 app.use("/api/super",superAdminRoute);
-app.use("/api/teacher",teacherRoute)
+app.use("/api/teacher",teacherRoute);
+app.use("/api/student",studentRoute);
 
 //PORT number
 const PORT = process.env.PORT || 3000;

@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { verifyToken } from "../../middleware/verifyToken";
 import { checkPermission } from "../../middleware/verifyPermission";
-import { createExam, deleteExam, getAllExam, publishExam } from "../../controllers/teacher/examController";
+import { createExam, deleteExam, getAllExam, getExamById, publishExam } from "../../controllers/teacher/examController";
 import { addOptions, getAllQuestinByExamId, getAllQuestionAnswerByQuestionId, setExamQuestion } from "../../controllers/teacher/setQuestionController";
 
 const teacherRoute=Router();
@@ -34,6 +34,12 @@ teacherRoute.put("/tec/publishexam/:examId",
 teacherRoute.get("/tec/getallexam",
     verifyToken,
     getAllExam
+)
+
+//get exam by id
+teacherRoute.get("/tec/exam/:examId",
+    verifyToken,
+    getExamById
 )
 
 //////////////////////////////////////////                 //////////////////////////////////////////////

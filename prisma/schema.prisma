@@ -13,38 +13,39 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-
-
-model User{
-  id Int @id @default(autoincrement())
-  name String
-  email String @unique
-  password String
-  status Boolean @default(true)
-  isDeleted Boolean @default(false)
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  status    Boolean  @default(true)
+  isDeleted Boolean  @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   userRoles UserRole[]
 
-  exams Exam[]
-  attempts Attempt[]
+  exams       Exam[]
+  attempts    Attempt[]
+  courses     Course[]
+
   @@map("users")
 }
 
-model Role{
-  id Int @id @default(autoincrement())
-  name String @unique
+model Role {
+  id          Int    @id @default(autoincrement())
+  name        String @unique
   description String
 
-  userRoles UserRole[]
+  userRoles       UserRole[]
   rolePermissions RolePermission[]
+
   @@map("roles")
 }
 
-model Permission{
-  id Int @id @default(autoincrement())
-  name String @unique
+model Permission {
+  id          Int    @id @default(autoincrement())
+  name        String @unique
   description String
 
   rolePermissions RolePermission[]
@@ -52,32 +53,32 @@ model Permission{
   @@map("permissions")
 }
 
-model UserRole{
-  id Int @id @default(autoincrement())
-  userId Int 
+model UserRole {
+  id     Int @id @default(autoincrement())
+  userId Int
   roleId Int
 
   user User @relation(fields: [userId], references: [id])
-  role Role @relation(fields: [roleId],references: [id])
+  role Role @relation(fields: [roleId], references: [id])
 
-  @@unique([userId,roleId])
+  @@unique([userId, roleId])
   @@map("user_roles")
 }
 
-model RolePermission{
-  id Int @id @default(autoincrement())
-  roleId Int
+model RolePermission {
+  id           Int @id @default(autoincrement())
+  roleId       Int
   permissionId Int
 
-  isDeleted    Boolean @default(false) 
-  isRemoved    Boolean @default(false) 
+  isDeleted Boolean @default(false)
+  isRemoved Boolean @default(false)
 
-  role Role @relation(fields: [roleId],references: [id])
-  permission Permission @relation(fields: [permissionId],references: [id])
+  role       Role       @relation(fields: [roleId], references: [id])
+  permission Permission @relation(fields: [permissionId], references: [id])
 
-  @@unique([roleId,permissionId])
+  @@unique([roleId, permissionId])
   @@map("role_permissions")
-} 
+}
 
 /////////////////////////////exam schemas////////////////////////////////////////// 
 
@@ -91,25 +92,26 @@ model Exam {
   isDeleted   Boolean  @default(false)
   createdAt   DateTime @default(now())
 
-  startTime   DateTime
-  endTime     DateTime
+  startTime DateTime
 
-  creator   User     @relation(fields: [createdBy], references: [id])
+  courseId Int?
+  course   Course? @relation(fields: [courseId], references: [id])
+
+  creator   User                @relation(fields: [createdBy], references: [id])
   questions Question[]
   attempts  Attempt[]
-  centers     ExamCenterMapping[]
 
   @@map("exams") // ✅
 }
 
 model Question {
-  id      Int    @id @default(autoincrement())
-  text    String
-  examId  Int
+  id     Int    @id @default(autoincrement())
+  text   String
+  examId Int
 
-  exam    Exam   @relation(fields: [examId], references: [id])
-  options Option[]
-  answers Answer[]
+  exam             Exam              @relation(fields: [examId], references: [id])
+  options          Option[]
+  answers          Answer[]
   attemptQuestions AttemptQuestion[]
 
   @@map("questions") // ✅
@@ -124,25 +126,23 @@ model Option {
   question Question @relation(fields: [questionId], references: [id])
 
   answers Answer[]
+
   @@map("options") // ✅
 }
 
 model Attempt {
-  id      Int  @id @default(autoincrement())
-  userId  Int
-  examId  Int
-  centerId  Int
-  score   Int?
+  id       Int  @id @default(autoincrement())
+  userId   Int
+  examId   Int
+  score    Int?
 
-  user User @relation(fields: [userId], references: [id])
-  exam Exam @relation(fields: [examId], references: [id])
-  center ExamCenter @relation(fields: [centerId], references: [id])
+  user   User       @relation(fields: [userId], references: [id])
+  exam   Exam       @relation(fields: [examId], references: [id])
 
-  answers Answer[]
+  answers          Answer[]
   attemptQuestions AttemptQuestion[]
 
-  @@unique([userId, examId]) 
-
+  @@unique([userId, examId])
   @@map("attempts") // ✅
 }
 
@@ -173,30 +173,35 @@ model AttemptQuestion {
   @@map("attempt_questions")
 }
 
-//////////////////// EXAM CENTER SYSTEM ////////////////////
+/////////////////////////////////Course and Enrolment////////////////////////////////
+model Course {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  price       Float
+  createdBy   Int
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  imageUrl    String
 
-model ExamCenter {
-  id      Int    @id @default(autoincrement())
-  state   String
-  city    String
-  address String?
+  creator User @relation(fields: [createdBy], references: [id])
 
-  exams    ExamCenterMapping[]
-  attempts Attempt[]
+  videos      CourseVideo[]
+  exams       Exam[]
 
-  @@map("exam_centers")
+  @@map("courses")
 }
 
-//TODO:have to change the examCenter mapping asasign a id for finding 
-//remove pk from examid and centerId
+model CourseVideo {
+  id       Int    @id @default(autoincrement())
+  title    String
+  s3Key    String // 🔥 store S3 object key
+  courseId Int
+  order    Int
+  imageUrl    String?
 
-model ExamCenterMapping {
-  examId   Int
-  centerId Int
+  course Course @relation(fields: [courseId], references: [id])
 
-  exam   Exam       @relation(fields: [examId], references: [id])
-  center ExamCenter @relation(fields: [centerId], references: [id])
-
-  @@id([examId, centerId])
-  @@map("exam_center_mapping")
+  @@map("course_videos")
 }
+

@@ -160,3 +160,57 @@ export const deleteRole=async(req:Request,res:Response):Promise<void>=>{
         })
     }
 }
+
+
+///////////////////////////////                           /////////////////////////
+//////////////////////////////// get assign role for all user //////////////////////
+export const getAllUserAssignRole = async (
+    req: Request,
+    res: Response
+): Promise<void> => {
+    try {
+
+        const userRoles = await prisma.userRole.findMany({
+            include: {
+                role: {
+                    select: {
+                        id: true,
+                        name: true
+                    }
+                }
+            }
+        });
+
+        // no data found
+        if (userRoles.length === 0) {
+            res.status(404).json({
+                success: false,
+                message: "No assigned roles found"
+            });
+            return;
+        }
+
+        // format response
+        const formattedData = userRoles.map((item) => ({
+            userId: item.userId,
+            roleId: item.role.id,
+            roleName: item.role.name
+        }));
+
+        res.status(200).json({
+            success: true,
+            message: "Assigned roles fetched successfully",
+            data: formattedData
+        });
+
+    } catch (error) {
+
+        console.log(error);
+
+        res.status(500).json({
+            success: false,
+            message: "Error in getAllUserAssignRole API"
+        });
+
+    }
+};

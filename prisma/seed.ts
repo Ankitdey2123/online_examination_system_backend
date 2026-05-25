@@ -47,7 +47,12 @@ async function main() {
         { name: "remove_permission", description: "can remove the permission form a role" },
         { name: "cerate_exam_center", description: "can publish the exam" },
         { name: "set_exam_center", description: "can set center for the exam" },
-        { name: "set_exam_question_option", description: "can set option and the answer for the question in the exam" }
+        { name: "set_exam_question_option", description: "can set option and the answer for the question in the exam" },
+        { name: "delete_permission", description: "can delete any permission" },
+        { name: "update_role", description: "can update role" },
+        { name: "update_permission", description: "can update any permission" },
+        { name: "remove_platform_user", description: "can remove any platform user" },
+        { name: "update_exam_center", description: "can update any exam center" }
     ];
 
     //creatig permissions in database
